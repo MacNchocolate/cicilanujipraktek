@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("tkj-theme-v2")==="dark"?"dark":"light"}catch(e){}</script>
+<title>TKJ Lab – Belajar Jaringan, Linux, Coding & Perangkat Keras</title>
+<meta name="description" content="Materi pelajaran Teknik Komputer dan Jaringan: coding, server Linux, jaringan, dan praktik kabel LAN.">
+<meta name="claude:search" content="Situs catatan belajar Teknik Komputer dan Jaringan (TKJ) dengan hero animasi jaringan, saklar mode terang dan gelap, kartu materi yang terbuka memanjang ke bawah, dan simulasi perjalanan paket data. Mirip wiki sekolah kejuruan bertema teknologi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{color-scheme:light;--g:#111;--g2:#333;--ga:#111;--og:#fff;--bg:#fff;--p:#f2f2ef;--l:#d8d8d4;--t:#111;--m:#5d5d5d;--nav:rgba(255,255,255,.86);--vig:rgba(255,255,255,.9);--hp:#333;--bh:#fff;--bhc:#111;--pb:#b9b9b4;--pc:#555;--pk:#111;--pks:0 0 20px rgba(0,0,0,.45);--plf:rgba(0,0,0,.1);--pl0:rgba(0,0,0,.03);--pls:0 0 30px rgba(0,0,0,.25);--plh:#555;--cap:rgba(255,255,255,.88);--bx:#f7f7f5;--bxl:#d8d8d4;--bxt:#222;--bxc:#111;--bxg:#111;--bx2:#ececea;--bx3:#c4c4bf;--bxf:#e2e2de;--bxs:0 0 0 1px #fff,0 24px 50px rgba(0,0,0,.12);--ib:#fff;--plate:#f1f1ef;--plb:#c4c4bf;--rk:linear-gradient(#fff,#deded9)}
+html[data-theme=dark]{color-scheme:dark;--g:#76b900;--g2:#a4e000;--og:#000;--ga:#76b900;--plf:rgba(118,185,0,.25);--pl0:rgba(118,185,0,.05);--pls:0 0 34px rgba(118,185,0,.4);--plh:#6a8f1c;--cap:rgba(0,0,0,.8);--bx:#050505;--bxl:#2b2b2b;--bxt:#d6d6d6;--bxc:#cfe8a0;--bxg:#b5e04a;--bx2:#1b1b1b;--bx3:#444;--bxf:#1c2a05;--bxs:0 0 0 1px #000,0 30px 60px rgba(118,185,0,.08);--bg:#000;--p:#141414;--l:#2b2b2b;--t:#ececec;--m:#9b9b9b;--nav:rgba(0,0,0,.82);--vig:rgba(0,0,0,.85);--hp:#c9c9c9;--bh:#fff;--bhc:#000;--pb:#3a3a3a;--pc:#bbb;--pk:#c8ff3d;--pks:0 0 26px #76b900,0 0 4px #fff inset;--ib:#0b0b0b;--plate:#1b1b1b;--plb:#333;--rk:linear-gradient(#1c1c1c,#4a4a4a)}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--t);font:400 17px/1.65 Barlow,Arial,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.w{max-width:1200px;margin:0 auto;padding:0 28px}
+section{padding:110px 0;position:relative;z-index:1}
+h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.02em}
+h2{font-size:clamp(34px,5vw,58px);margin-bottom:18px;display:inline-block;position:relative;padding-bottom:16px}
+h2::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--g);transition:width .9s cubic-bezier(.7,0,.2,1)}
+h2.in::after{width:100%}
+.lead{color:var(--m);max-width:620px;font-size:19px;margin-bottom:48px}
+.btn{display:inline-block;background:var(--g);color:var(--og);font-weight:700;padding:11px 28px;border-radius:2px;position:relative;overflow:hidden;transition:color .3s;border:2px solid var(--g);font:700 16px Barlow,Arial;cursor:pointer}
+.btn::before{content:"";position:absolute;inset:0;background:var(--bh);transform:translateX(-101%);transition:transform .35s}
+.btn:hover::before{transform:none}.btn:hover{color:var(--bhc)}.btn span{position:relative}
+.btn.o{background:none;color:var(--t);border:2px solid var(--t);padding:11px 28px}
+.btn.o::before{background:var(--g)}.btn.o:hover{color:var(--og);border-color:var(--g)}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--nav);backdrop-filter:blur(10px);border-bottom:1px solid var(--l)}
+nav .w{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:800;font-size:22px;display:flex;align-items:center;gap:10px}
+.logo i{width:26px;height:26px;background:var(--g);clip-path:polygon(0 0,100% 0,100% 60%,60% 100%,0 100%)}
+nav ul{display:flex;gap:30px;list-style:none;font-weight:600;font-size:15px}
+nav ul a{padding:22px 0;border-bottom:3px solid transparent;transition:.2s}
+nav ul a:hover{border-color:var(--g)}
+@media(max-width:1020px){nav ul{display:none}}
+/* hero */
+#hero{position:relative;z-index:1;background:var(--bg);min-height:100vh;display:flex;align-items:center;padding:90px 0 60px;overflow:hidden}
+#net{position:absolute;inset:0;width:100%;height:100%}
+#hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 25% 50%,var(--vig),transparent 70%)}
+#hero .w{position:relative;z-index:2}
+#hero h1{font-size:clamp(46px,8.5vw,110px);max-width:900px}
+#hero h1 em{font-style:normal;color:var(--ga)}
+#hero p{max-width:540px;color:var(--hp);font-size:20px;margin:26px 0 38px}
+#hero .bt{display:flex;gap:16px;flex-wrap:wrap}
+.hl{display:block;overflow:hidden}.hl b{display:block;transform:translateY(105%);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
+.hl:nth-child(2) b{animation-delay:.15s}.hl:nth-child(3) b{animation-delay:.3s}
+@keyframes up{to{transform:none}}
+/* stats */
+.stats{border-block:1px solid var(--l);background:var(--p);background:color-mix(in srgb,var(--p) 78%,transparent);padding:0}
+.stats .w{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:38px 24px;border-left:1px solid var(--l)}.stat:first-child{border:0;padding-left:0}
+.stat b{font-size:clamp(34px,4.5vw,56px);color:var(--ga);font-weight:800;display:block;line-height:1}
+.stat span{color:var(--m);font-size:15px}
+@media(max-width:760px){.stats .w{grid-template-columns:1fr 1fr}.stat{border:0;padding:24px 0}}
+/* materi */
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px}
+.chip{background:none;border:1px solid var(--l);color:var(--t);padding:8px 20px;font:600 15px Barlow;cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--g)}.chip.on{background:var(--g);color:var(--og);border-color:var(--g)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px;align-items:start}
+.card{background:var(--p);border-top:3px solid var(--l);transition:border-color .3s,transform .3s,background-color .5s;animation:pop .5s both}
+.card:hover{border-color:var(--g);transform:translateY(-6px)}
+@keyframes pop{from{opacity:0;transform:scale(.94)}}
+.lv{display:inline-block;margin-top:14px;font-size:13px;font-weight:700;color:var(--ga)}
+/* kartu materi yang terbuka ke bawah */
+.card.open{grid-column:1/-1;border-color:var(--g);transform:none}
+.hd{all:unset;box-sizing:border-box;display:block;width:100%;padding:22px;cursor:pointer;position:relative}
+.hd:focus-visible{outline:2px solid var(--g);outline-offset:-2px}
+.no{font-size:13px;font-weight:700;color:var(--ga);letter-spacing:.08em}
+.hd h3{font-size:23px;margin:6px 0 8px;padding-right:36px}
+.hd p{color:var(--m);font-size:15.5px}
+.ar{position:absolute;right:22px;top:26px;width:14px;height:14px;border-right:3px solid var(--g);border-bottom:3px solid var(--g);transform:rotate(45deg);transition:transform .35s}
+.card.open .ar{transform:rotate(225deg)}
+.dt{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.6,0,.2,1)}
+.card.open .dt{grid-template-rows:1fr}
+.dt>.in{overflow:hidden;min-height:0}
+.mb{margin:0 22px;border-top:1px solid var(--l);padding:24px 0 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px 36px}
+.blk h4{font-size:18px;font-weight:800;margin-bottom:8px;color:var(--ga)}
+.blk p,.blk li{font-size:16px}
+.blk ul,.blk ol{padding-left:20px}.blk li{padding:2px 0}
+.blk.full{grid-column:1/-1}
+.blk pre{background:var(--bx);color:var(--bxg);border:1px solid var(--l);padding:16px;font:14.5px/1.7 Consolas,monospace;overflow-x:auto;margin-top:6px}
+.blk code{font-family:Consolas,monospace;font-size:.92em;background:var(--bx);padding:1px 6px;color:var(--bxt)}
+.blk pre code{background:none;padding:0;color:inherit}
+.blk table{border-collapse:collapse;width:100%;font-size:15px;display:block;overflow-x:auto}
+.blk th,.blk td{border:1px solid var(--l);padding:7px 10px;text-align:left;white-space:nowrap}.blk th{background:var(--bx)}
+.tip{border-left:4px solid var(--g);background:var(--bx);padding:12px 16px;font-size:15.5px}
+/* split sections */
+.sp{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+@media(max-width:900px){.sp{grid-template-columns:1fr}}
+.dark{background:var(--p);background:color-mix(in srgb,var(--p) 78%,transparent)}
+ul.ck{list-style:none;margin-top:22px}
+ul.ck li{padding:10px 0 10px 34px;border-bottom:1px solid var(--l);position:relative}
+ul.ck li::before{content:"";position:absolute;left:4px;top:19px;width:14px;height:8px;border-left:3px solid var(--g);border-bottom:3px solid var(--g);transform:rotate(-45deg)}
+/* simulasi paket */
+.box{background:var(--bx);border:1px solid var(--bxl);padding:22px}
+#sim text{fill:var(--bxt);font:600 13px Barlow,Arial;text-anchor:middle}
+#sim line{stroke:var(--bx3)}#pk{fill:var(--bxg)}
+#sim rect{fill:var(--bx2);stroke:var(--bx3);stroke-width:2;transition:.25s}
+#sim rect.on{stroke:var(--bxg);fill:var(--bxf)}
+#log{font:14px/1.7 Consolas,monospace;color:var(--bxg);height:112px;overflow:hidden;margin-top:14px}
+/* globe */
+.hg{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:center}
+.gb{aspect-ratio:1;width:100%;max-width:540px;margin:0 auto;pointer-events:none}
+#gl{width:100%;height:100%;display:block}
+#hero .hg h1{font-size:clamp(40px,6vw,84px)}
+@media(max-width:900px){.hg{grid-template-columns:1fr}.gb{max-width:340px}}
+/* tema & saklar */
+body,nav,section,.stats,input,textarea{transition:background-color .5s,color .5s,border-color .5s}
+.sw{perspective:140px;width:34px;height:48px;border-radius:6px;border:1px solid var(--plb);background:var(--plate);position:relative;cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 2px 6px rgba(0,0,0,.18);transition:background-color .5s,border-color .5s}
+.sw::before,.sw::after{content:"";position:absolute;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--plb);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.sw::before{top:3px}.sw::after{bottom:3px}
+.sw .rk{display:block;width:18px;height:28px;border-radius:3px;border:1px solid var(--plb);background:var(--rk);box-shadow:0 2px 4px rgba(0,0,0,.35);transform:rotateX(24deg);transition:transform .22s cubic-bezier(.3,1.7,.5,1)}
+html[data-theme=dark] .sw .rk{transform:rotateX(-24deg)}
+.navr{display:flex;align-items:center;gap:18px}
+@media(max-width:1180px){nav ul{gap:18px;font-size:14px}}
+html[data-theme=light] #hero h1 em{background:#111;color:#fff;padding:0 .14em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#ac{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.stats{position:relative;z-index:1}
+/* ikon matahari & bulan pada saklar */
+.sw{width:36px;height:56px}
+.sw::before,.sw::after{display:none}
+.sw .rk{height:20px;width:16px}
+.sw .ic{position:absolute;left:50%;width:13px;height:13px;margin-left:-6.5px;color:var(--t);transition:opacity .35s,transform .6s cubic-bezier(.3,1.6,.5,1)}
+.sw .sun{top:5px;opacity:1}.sw .moon{bottom:5px;opacity:.28;transform:rotate(-30deg) scale(.85)}
+html[data-theme=dark] .sw .sun{opacity:.28;transform:scale(.85)}
+html[data-theme=dark] .sw .moon{opacity:1;transform:none}
+.sw .sun g{transform-origin:12px 12px;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.logo img{height:38px;width:auto;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}.logo:hover img{transform:rotate(-6deg) scale(1.08)}
+.fl{display:flex;align-items:center;gap:14px;line-height:1.5}.fl img{height:44px;width:auto}
+footer{position:relative;z-index:1;background:var(--bg);border-top:1px solid var(--l);padding:46px 0;color:var(--m);font-size:15px}
+footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+/* kabel LAN */
+.rj{background:var(--bx);border:1px solid var(--bxl);padding:26px;box-shadow:var(--bxs)}
+.rjt{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.rjt select{background:var(--ib);border:1px solid var(--l);color:var(--t);padding:10px 12px;font:600 15px Barlow;border-radius:0}
+.pins,.wires,.lamps{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+.pins span{text-align:center;font-weight:800;font-size:14px;color:var(--m)}
+.pins{margin-bottom:6px}
+.wires{margin-bottom:14px}
+.wr{all:unset;box-sizing:border-box;height:190px;border-radius:3px 3px 0 0;border:3px solid transparent;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;position:relative;transition:transform .2s,border-color .2s,box-shadow .2s}
+.wr:hover{transform:translateY(-6px)}
+.wr.sel{border-color:var(--t);transform:translateY(-14px);box-shadow:0 8px 16px rgba(0,0,0,.3)}
+.wr.ok{border-color:#2fa84f}.wr.bad{border-color:#e03b3b}
+.wr:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.wr i{font-style:normal;writing-mode:vertical-rl;transform:rotate(180deg);font-size:12px;font-weight:700;background:rgba(0,0,0,.72);color:#fff;padding:6px 2px}
+.lamps{margin:14px 0 4px}
+.lamps b{height:12px;border-radius:50%;background:var(--bx3);justify-self:center;width:12px;transition:background .2s,box-shadow .2s}
+.lamps b.on{background:#4cd964;box-shadow:0 0 10px #4cd964}.lamps b.off{background:#e03b3b;box-shadow:0 0 10px #e03b3b}
+#kmsg{min-height:52px;color:var(--ga);font-weight:600;margin-top:12px}
+.steps{counter-reset:s;list-style:none;margin-top:10px}
+.steps li{counter-increment:s;padding:12px 0 12px 52px;border-bottom:1px solid var(--l);position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:10px;width:34px;height:34px;background:var(--g);color:var(--og);font-weight:800;display:grid;place-items:center}
+.logo{white-space:nowrap}
+@media(max-width:480px){.logo{font-size:17px;gap:8px}.logo img{height:32px}.navr{gap:10px}nav .btn{padding:8px 14px!important;font-size:14px!important}.sw{width:32px;height:50px}}
+:focus-visible{outline:2px solid var(--g);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hl b{transform:none}}
+</style>
+</head>
+<body>
+<canvas id="ac" aria-hidden="true"></canvas>
+
+<nav><div class="w">
+  <a href="#hero" class="logo"><img class="lg" src="data:image/png;base64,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" alt="Logo Yayasan Tri Karya Pembangunan Banjar Asri" width="39" height="38">TKJ Lab</a>
+  <ul><li><a href="#materi">Materi</a></li><li><a href="#jaringan">Jaringan</a></li><li><a href="#osi">OSI 3D</a></li><li><a href="#linux">Linux</a></li><li><a href="#coding">Coding</a></li><li><a href="#kabel">Kabel LAN</a></li><li><a href="#galeri">Praktik</a></li></ul>
+  <div class="navr"><button class="sw" id="sw" role="switch" aria-checked="true" aria-label="Matikan lampu (mode gelap)" title="Saklar lampu"><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></g></svg><span class="rk"></span><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.8 8.8 0 0 1 9.8 3.5a9 9 0 1 0 10.7 10.7z" fill="currentColor"/></svg></button></div>
+</div></nav>
+
+<header id="hero">
+  <canvas id="net"></canvas>
+  <div class="w hg"><div class="ht">
+    <h1><span class="hl"><b>Dari kabel LAN</b></span><span class="hl"><b>sampai server,</b></span><span class="hl"><b>semua kamu <em>kuasai.</em></b></span></h1>
+    <p>Catatan belajar Teknik Komputer dan Jaringan: coding, administrasi server Linux, konsep jaringan, dan praktik perangkat keras.</p>
+    <div class="bt"><a href="#materi" class="btn"><span>Mulai belajar</span></a><a href="#kabel" class="btn o"><span>Coba susun kabel</span></a></div>
+  </div><div class="gb"><canvas id="gl"></canvas></div></div>
+</header>
+
+<div class="stats"><div class="w">
+  <div class="stat"><b data-n="8">0</b><span>kabel dalam satu konektor RJ45</span></div>
+  <div class="stat"><b data-n="7">0</b><span>lapisan pada model OSI</span></div>
+  <div class="stat"><b data-n="100">0</b><span>meter, jarak maksimal kabel UTP</span></div>
+  <div class="stat"><b data-n="65535">0</b><span>port yang tersedia per alamat IP</span></div>
+</div></div>
+
+<section id="materi"><div class="w">
+  <h2>Materi pelajaran</h2>
+  <p class="lead">Empat bidang yang saling terhubung. Klik kartu mana pun, isinya terbuka memanjang ke bawah dengan penjelasan rinci, contoh, dan latihan.</p>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section id="jaringan" class="dark"><div class="w">
+  <div>
+    <h2>Jaringan</h2>
+    <p class="lead" style="margin-bottom:0">Satu permintaan halaman web melewati beberapa perangkat. Tekan tombol dan ikuti perjalanan paketnya.</p>
+    <ul class="ck"><li>Model OSI dan TCP/IP</li><li>Pengalamatan IPv4, subnetting, dan gateway</li><li>Switch, router, VLAN, dan routing statis</li><li>DNS, DHCP, NAT, dan troubleshooting dengan ping dan traceroute</li></ul>
+  </div>
+</div></section>
+
+<section id="kabel"><div class="w sp">
+  <div>
+    <h2>Kabel LAN</h2>
+    <p class="lead" style="margin-bottom:0">Susun 8 kabel sesuai standar. Klik satu kabel, lalu klik kabel lain untuk menukar posisinya.</p>
+    <ol class="steps"><li>Kupas selubung luar sekitar 2 cm, lalu urai 4 pasang kabel.</li><li>Susun sesuai urutan standar (T568B atau T568A).</li><li>Potong rata, sisakan sekitar 1,2 cm, lalu masukkan ke konektor RJ45.</li><li>Crimping dengan tang, lalu uji dengan LAN tester.</li></ol>
+  </div>
+  <div class="rj">
+    <div class="rjt"><label for="std" style="font-weight:700">Standar:</label><select id="std"><option value="b">T568B</option><option value="a">T568A</option></select><button class="btn o" id="acak" style="padding:8px 18px;font-size:15px"><span>Acak</span></button></div>
+    <div class="pins" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+    <div class="wires" id="wires"></div>
+    <div class="lamps" id="lamps" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+    <p id="kmsg" aria-live="polite">Acak urutannya, lalu susun ulang sampai benar.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn" id="cek"><span>Uji dengan LAN tester</span></button><button class="btn o" id="jwb"><span>Tampilkan jawaban</span></button></div>
+  </div>
+</div></section>
+
+<!-- LANJUTKAN DI SINI: tempel section #osi, #linux, #coding, #galeri milikmu -->
+<footer><div class="w"><div class="fl"><img class="lg" alt="" width="44" height="44"><span>TKJ Lab<br>Yayasan Tri Karya Pembangunan Banjar Asri</span></div><span>Belajar, praktik, ulangi.</span></div></footer>
+<script>
+/* ===== DATA MATERI: tambah topik baru cukup salin satu objek ===== */
+var D=[
+{c:"Jaringan",t:"Model OSI dan TCP/IP",d:"Tujuh lapisan, PDU, dan cara paket data bergerak.",lv:"Dasar",b:[
+["Konsep","<p>Model OSI membagi komunikasi jaringan menjadi 7 lapisan agar setiap bagian bisa dipelajari dan diperbaiki sendiri. Data dibungkus (enkapsulasi) dari atas ke bawah saat dikirim, lalu dibuka (dekapsulasi) dari bawah ke atas saat diterima.</p>"],
+["Tujuh lapisan","<table><tr><th>No</th><th>Lapisan</th><th>PDU</th><th>Contoh</th></tr><tr><td>7</td><td>Application</td><td>Data</td><td>HTTP, DNS, SSH</td></tr><tr><td>6</td><td>Presentation</td><td>Data</td><td>TLS, JPEG, ASCII</td></tr><tr><td>5</td><td>Session</td><td>Data</td><td>Sesi login, NetBIOS</td></tr><tr><td>4</td><td>Transport</td><td>Segment</td><td>TCP, UDP</td></tr><tr><td>3</td><td>Network</td><td>Packet</td><td>IP, ICMP, router</td></tr><tr><td>2</td><td>Data Link</td><td>Frame</td><td>Ethernet, MAC, switch</td></tr><tr><td>1</td><td>Physical</td><td>Bit</td><td>Kabel, hub, sinyal</td></tr></table>"],
+["TCP/IP (4 lapisan)","<ul><li><b>Application</b>: gabungan lapisan 5–7 OSI</li><li><b>Transport</b>: TCP (andal, berurutan) dan UDP (cepat, tanpa jaminan)</li><li><b>Internet</b>: IP dan routing</li><li><b>Network Access</b>: gabungan lapisan 1–2</li></ul>"],
+["TCP vs UDP","<ul><li>TCP memakai three-way handshake: SYN, SYN-ACK, ACK</li><li>TCP cocok untuk web, email, dan transfer file</li><li>UDP cocok untuk streaming, game, dan DNS</li></ul>"],
+["Latihan","<ol><li>Di lapisan mana switch bekerja? Router?</li><li>Apa PDU di lapisan Transport?</li><li>Jalankan <code>ping 8.8.8.8</code>, lapisan mana yang dipakai ICMP?</li></ol><p class='tip' style='margin-top:10px'>Singkatan dari atas: <b>A</b>ll <b>P</b>eople <b>S</b>eem <b>T</b>o <b>N</b>eed <b>D</b>ata <b>P</b>rocessing.</p>"]
+]},
+{c:"Jaringan",t:"Subnetting IPv4",d:"Membagi satu jaringan menjadi beberapa subnet dengan CIDR.",lv:"Menengah",b:[
+["Konsep","<p>Alamat IPv4 terdiri dari 32 bit yang dibagi menjadi bagian network dan host oleh subnet mask. Notasi <code>/26</code> berarti 26 bit pertama adalah network.</p>"],
+["Rumus penting","<ul><li>Jumlah host per subnet = 2<sup>h</sup> − 2 (h = bit host)</li><li>Jumlah subnet = 2<sup>n</sup> (n = bit yang dipinjam)</li><li>Ukuran blok = 256 − nilai oktet mask yang terakhir</li></ul>"],
+["Tabel cepat","<table><tr><th>CIDR</th><th>Mask</th><th>Host</th></tr><tr><td>/24</td><td>255.255.255.0</td><td>254</td></tr><tr><td>/25</td><td>255.255.255.128</td><td>126</td></tr><tr><td>/26</td><td>255.255.255.192</td><td>62</td></tr><tr><td>/27</td><td>255.255.255.224</td><td>30</td></tr><tr><td>/28</td><td>255.255.255.240</td><td>14</td></tr><tr><td>/30</td><td>255.255.255.252</td><td>2</td></tr></table>"],
+["Contoh: 192.168.10.0/26","<ol><li>Mask 255.255.255.192, blok = 256 − 192 = 64</li><li>Subnet: .0, .64, .128, .192</li><li>Subnet pertama: network .0, host .1–.62, broadcast .63</li><li>Subnet kedua: network .64, host .65–.126, broadcast .127</li></ol>"],
+["Latihan","<ol><li>Tentukan network, rentang host, dan broadcast dari 172.16.5.70/27.</li><li>Berapa prefix yang cocok untuk 50 komputer?</li><li>Mengapa link router ke router sering memakai /30?</li></ol>"]
+]},
+{c:"Linux",t:"Perintah dasar dan hak akses",d:"Navigasi file, pengguna, permission, dan paket.",lv:"Dasar",b:[
+["Navigasi dan file","<pre><code>pwd                # lokasi sekarang\nls -la             # isi folder lengkap\ncd /etc            # pindah folder\nmkdir proyek       # buat folder\ncp a.txt b.txt     # salin\nmv b.txt c.txt     # pindah / ganti nama\nrm -r proyek       # hapus folder (hati-hati)\ncat file | less    # baca isi file</code></pre>"],
+["Hak akses","<p>Format <code>rwxr-xr--</code> terdiri dari pemilik, grup, dan lainnya. Nilai angka: r=4, w=2, x=1.</p><pre><code>chmod 755 skrip.sh   # rwxr-xr-x\nchmod +x skrip.sh    # beri izin eksekusi\nchown budi:tkj file  # ganti pemilik dan grup</code></pre>"],
+["Pengguna dan paket","<pre><code>sudo adduser budi\nsudo usermod -aG sudo budi\nsudo apt update &amp;&amp; sudo apt upgrade\nsudo apt install htop\nsystemctl status ssh</code></pre>"],
+["Pencarian dan log","<pre><code>grep -i error /var/log/syslog\nfind /home -name \"*.txt\"\njournalctl -u ssh --since today\ndf -h ; free -h ; top</code></pre>"],
+["Latihan","<ol><li>Buat folder <code>tugas</code>, isi dengan 3 file, lalu atur agar hanya kamu yang bisa menulis.</li><li>Cari semua file <code>.conf</code> di <code>/etc</code>.</li><li>Tampilkan 10 baris terakhir log sistem.</li></ol><p class='tip' style='margin-top:10px'>Gunakan <code>man perintah</code> atau <code>perintah --help</code> kalau lupa opsi.</p>"]
+]},
+{c:"Linux",t:"Server web Nginx dan SSH",d:"Memasang web server, remote login, dan firewall dasar.",lv:"Menengah",b:[
+["Alur kerja","<p>Server Linux biasanya dikelola jarak jauh lewat SSH, menjalankan layanan seperti Nginx, dan dilindungi firewall yang hanya membuka port yang perlu.</p>"],
+["Pasang dan jalankan Nginx","<pre><code>sudo apt install nginx\nsudo systemctl enable --now nginx\ncurl http://localhost\n# halaman default: /var/www/html/index.html</code></pre>"],
+["SSH","<pre><code>ssh budi@192.168.1.10\nssh-keygen -t ed25519\nssh-copy-id budi@192.168.1.10\nscp laporan.pdf budi@192.168.1.10:~/</code></pre><p>Setelah login dengan kunci berhasil, nonaktifkan login password di <code>/etc/ssh/sshd_config</code> (<code>PasswordAuthentication no</code>).</p>"],
+["Firewall UFW","<pre><code>sudo ufw allow 22/tcp\nsudo ufw allow 80/tcp\nsudo ufw enable\nsudo ufw status verbose</code></pre>"],
+["Port umum","<table><tr><th>Port</th><th>Layanan</th></tr><tr><td>22</td><td>SSH</td></tr><tr><td>53</td><td>DNS</td></tr><tr><td>80 / 443</td><td>HTTP / HTTPS</td></tr><tr><td>3306</td><td>MySQL</td></tr></table>"],
+["Latihan","<ol><li>Ubah isi <code>index.html</code> menjadi namamu, lalu buka dari komputer lain.</li><li>Buat kunci SSH dan login tanpa password.</li><li>Tutup port 80, lalu buktikan situs tidak bisa dibuka.</li></ol>"]
+]},
+{c:"Coding",t:"Python untuk otomasi jaringan",d:"Skrip kecil untuk ping sweep dan membaca file konfigurasi.",lv:"Menengah",b:[
+["Mengapa Python","<p>Teknisi jaringan memakai Python untuk pekerjaan berulang: mengecek banyak perangkat, mengumpulkan data, dan membuat laporan.</p>"],
+["Ping sweep sederhana","<pre><code>import subprocess\n\nfor i in range(1, 11):\n    ip = f\"192.168.1.{i}\"\n    r = subprocess.run([\"ping\", \"-c\", \"1\", \"-W\", \"1\", ip],\n                       capture_output=True)\n    print(ip, \"aktif\" if r.returncode == 0 else \"mati\")</code></pre>"],
+["Membaca daftar perangkat","<pre><code>perangkat = {\"router\": \"192.168.1.1\", \"switch\": \"192.168.1.2\"}\nfor nama, ip in perangkat.items():\n    print(f\"{nama:8} -&gt; {ip}\")</code></pre>"],
+["Konsep yang dipelajari","<ul><li>Variabel, tipe data, dan f-string</li><li>Perulangan <code>for</code> dan percabangan <code>if</code></li><li>List dan dictionary</li><li>Fungsi dan modul (<code>subprocess</code>, <code>socket</code>)</li></ul>"],
+["Latihan","<ol><li>Ubah skrip agar membaca daftar IP dari file teks.</li><li>Simpan hasil aktif/mati ke file <code>laporan.txt</code>.</li><li>Cek apakah port 80 terbuka dengan modul <code>socket</code>.</li></ol>"]
+]},
+{c:"Coding",t:"Bash scripting",d:"Mengotomasi tugas server dengan skrip shell.",lv:"Dasar",b:[
+["Skrip pertama","<pre><code>#!/bin/bash\nnama=\"TKJ\"\necho \"Halo $nama, hari ini $(date +%A)\"</code></pre><p>Simpan sebagai <code>halo.sh</code>, beri izin dengan <code>chmod +x halo.sh</code>, jalankan dengan <code>./halo.sh</code>.</p>"],
+["Perulangan dan kondisi","<pre><code>#!/bin/bash\nfor host in 192.168.1.1 192.168.1.2 8.8.8.8; do\n  if ping -c1 -W1 \"$host\" &gt;/dev/null; then\n    echo \"$host OK\"\n  else\n    echo \"$host GAGAL\"\n  fi\ndone</code></pre>"],
+["Backup otomatis","<pre><code>#!/bin/bash\ntar -czf /backup/web-$(date +%F).tar.gz /var/www/html</code></pre><p>Jadwalkan dengan <code>crontab -e</code>, misalnya <code>0 2 * * * /home/budi/backup.sh</code> (tiap pukul 02.00).</p>"],
+["Latihan","<ol><li>Buat skrip yang menampilkan penggunaan disk dan RAM.</li><li>Buat backup folder <code>/etc</code> dan hapus backup yang lebih dari 7 hari.</li></ol>"]
+]},
+{c:"Hardware",t:"Crimping kabel LAN (T568B)",d:"Urutan warna, straight vs crossover, dan cara menguji.",lv:"Praktik",b:[
+["Alat dan bahan","<ul><li>Kabel UTP Cat5e/Cat6</li><li>Konektor RJ45</li><li>Tang crimping dan pengupas kabel</li><li>LAN tester</li></ul>"],
+["Urutan T568B","<table><tr><th>Pin</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr><tr><td>Warna</td><td>Putih-oranye</td><td>Oranye</td><td>Putih-hijau</td><td>Biru</td><td>Putih-biru</td><td>Hijau</td><td>Putih-cokelat</td><td>Cokelat</td></tr></table><p style='margin-top:8px'>T568A menukar pasangan oranye dan hijau (pin 1,2 dengan 3,6).</p>"],
+["Jenis kabel","<ul><li><b>Straight</b>: T568B di kedua ujung. Untuk PC ke switch atau router.</li><li><b>Crossover</b>: T568B di satu ujung, T568A di ujung lain. Untuk perangkat sejenis, meski perangkat modern umumnya sudah Auto-MDIX.</li></ul>"],
+["Langkah","<ol><li>Kupas selubung luar sekitar 2 cm.</li><li>Urai dan luruskan 4 pasang kabel.</li><li>Susun sesuai urutan T568B.</li><li>Potong rata, sisakan sekitar 1,2 cm.</li><li>Masukkan ke RJ45 sampai ujung kabel terlihat di depan.</li><li>Crimping, lalu uji dengan LAN tester (lampu 1–8 harus menyala berurutan).</li></ol>"],
+["Catatan","<p class='tip'>Panjang maksimal kabel UTP untuk Ethernet adalah 100 meter. Jangan tekuk tajam, dan sisakan selubung luar ikut terjepit di konektor agar tidak mudah lepas.</p>"]
+]},
+{c:"Hardware",t:"Perakitan PC dan troubleshooting",d:"Komponen, urutan merakit, dan mendiagnosis PC yang tidak menyala.",lv:"Praktik",b:[
+["Komponen utama","<ul><li><b>CPU</b> dan pendingin</li><li><b>Motherboard</b> dengan soket yang sesuai CPU</li><li><b>RAM</b> (DDR4/DDR5 sesuai board)</li><li><b>Storage</b>: SSD SATA atau NVMe</li><li><b>PSU</b> dengan daya cukup</li><li><b>Casing</b> dan kipas</li></ul>"],
+["Urutan merakit","<ol><li>Pasang CPU dan pendingin di motherboard (di luar casing).</li><li>Pasang RAM sampai klik di kedua sisi.</li><li>Pasang SSD ke slot M.2 atau bay SATA.</li><li>Pasang motherboard ke casing dengan standoff.</li><li>Sambungkan PSU: 24-pin, CPU 4/8-pin, dan kabel storage.</li><li>Sambungkan kabel panel depan (power, reset, USB, audio).</li></ol>"],
+["Diagnosis","<table><tr><th>Gejala</th><th>Periksa</th></tr><tr><td>Tidak ada tampilan</td><td>Kabel monitor, RAM terpasang penuh, kabel CPU power</td></tr><tr><td>Bunyi beep berulang</td><td>RAM atau VGA (lihat kode beep motherboard)</td></tr><tr><td>Mati sendiri</td><td>Suhu CPU, pasta termal, PSU</td></tr><tr><td>OS tidak terbaca</td><td>Urutan boot di BIOS, kabel storage</td></tr></table>"],
+["Keselamatan","<p class='tip'>Matikan dan cabut listrik sebelum membuka casing, dan sentuh logam casing untuk membuang listrik statis sebelum memegang komponen.</p>"]
+]}
+];
+/* ===== RENDER ===== */
+var cats=["Semua"].concat(D.map(function(x){return x.c}).filter(function(v,i,a){return a.indexOf(v)===i}));
+var chips=document.getElementById("chips"),grid=document.getElementById("grid"),cur="Semua";
+function drawChips(){chips.innerHTML="";cats.forEach(function(c){var b=document.createElement("button");b.className="chip"+(c===cur?" on":"");b.textContent=c;b.onclick=function(){cur=c;drawChips();drawGrid()};chips.appendChild(b)})}
+function drawGrid(){grid.innerHTML="";D.forEach(function(x,i){if(cur!=="Semua"&&x.c!==cur)return;
+ var a=document.createElement("article");a.className="card";
+ var blocks=x.b.map(function(s){return '<div class="blk'+(/<pre|<table/.test(s[1])&&s[0].length>0&&s[1].length>520?" full":"")+'"><h4>'+s[0]+'</h4>'+s[1]+'</div>'}).join("");
+ a.innerHTML='<button class="hd" aria-expanded="false" aria-controls="d'+i+'"><span class="no">'+x.c.toUpperCase()+' · '+String(i+1).padStart(2,"0")+'</span><h3>'+x.t+'</h3><p>'+x.d+'</p><span class="lv">'+x.lv+' · klik untuk membuka</span><span class="ar"></span></button><div class="dt" id="d'+i+'"><div class="in"><div class="mb">'+blocks+'</div></div></div>';
+ var btn=a.querySelector(".hd");
+ btn.onclick=function(){var o=a.classList.toggle("open");btn.setAttribute("aria-expanded",o);btn.querySelector(".lv").textContent=x.lv+" · "+(o?"klik untuk menutup":"klik untuk membuka");if(o)setTimeout(function(){a.scrollIntoView({behavior:"smooth",block:"start"})},60)};
+ grid.appendChild(a)})}
+drawChips();drawGrid();
+(function(){})();
+</script>
+<script>
+(function(){
+var R=document.documentElement,sw=document.getElementById("sw");
+function sync(){sw.setAttribute("aria-checked",R.dataset.theme==="dark")}sync();
+sw.onclick=function(){var d=R.dataset.theme==="dark"?"light":"dark";R.dataset.theme=d;sync();try{localStorage.setItem("tkj-theme-v2",d)}catch(e){}};
+var lg=document.querySelector(".logo img").src;
+document.querySelectorAll(".lg").forEach(function(i){i.src=lg});
+function col(){return getComputedStyle(R).getPropertyValue("--g").trim()}
+/* reveal h2 + counter */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target;io.unobserve(el);if(el.tagName==="H2")el.classList.add("in");else{var n=+el.dataset.n,t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/1400);el.textContent=Math.round(n*(1-Math.pow(1-k,3))).toLocaleString("id-ID");if(k<1)requestAnimationFrame(f)})(t0)}})},{threshold:.4});
+document.querySelectorAll("h2,.stat b").forEach(function(x){io.observe(x)});
+/* hero: jaringan titik */
+var c=document.getElementById("net"),x=c.getContext("2d"),P=[],W,H;
+function rs(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;P=[];for(var i=0;i<Math.min(70,W/18);i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.5,vy:(Math.random()-.5)*.5})}
+function nt(){x.clearRect(0,0,W,H);x.strokeStyle=x.fillStyle=col();P.forEach(function(a,i){a.x=(a.x+a.vx+W)%W;a.y=(a.y+a.vy+H)%H;x.globalAlpha=.7;x.fillRect(a.x-1.5,a.y-1.5,3,3);for(var j=i+1;j<P.length;j++){var b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<130){x.globalAlpha=.25*(1-d/130);x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}});requestAnimationFrame(nt)}
+rs();addEventListener("resize",rs);nt();
+/* globe */
+var g=document.getElementById("gl"),gx=g.getContext("2d"),pts=[],r0=0;
+for(var i=0;i<420;i++){var u=Math.acos(1-2*(i+.5)/420),v=Math.PI*(1+Math.sqrt(5))*i;pts.push([Math.sin(u)*Math.cos(v),Math.cos(u),Math.sin(u)*Math.sin(v)])}
+function gl(){var s=g.width=g.offsetWidth;g.height=s;gx.clearRect(0,0,s,s);gx.fillStyle=col();r0+=.006;pts.forEach(function(p){var X=p[0]*Math.cos(r0)-p[2]*Math.sin(r0),Z=p[0]*Math.sin(r0)+p[2]*Math.cos(r0);gx.globalAlpha=.2+.8*(Z+1)/2;gx.fillRect(s/2+X*s*.42-1.5,s/2+p[1]*s*.42-1.5,3,3)});requestAnimationFrame(gl)}
+gl();
+})();
+(function(){
+var W={wo:["Putih-oranye","repeating-linear-gradient(45deg,#f28c1e 0 6px,#fff 6px 12px)"],o:["Oranye","#f28c1e"],wg:["Putih-hijau","repeating-linear-gradient(45deg,#2fa84f 0 6px,#fff 6px 12px)"],g:["Hijau","#2fa84f"],b:["Biru","#1f6fe0"],wb:["Putih-biru","repeating-linear-gradient(45deg,#1f6fe0 0 6px,#fff 6px 12px)"],wbr:["Putih-cokelat","repeating-linear-gradient(45deg,#7a4a24 0 6px,#fff 6px 12px)"],br:["Cokelat","#7a4a24"]};
+var STD={b:["wo","o","wg","b","wb","g","wbr","br"],a:["wg","g","wo","b","wb","o","wbr","br"]};
+var box=document.getElementById("wires"),lamps=document.querySelectorAll("#lamps b"),msg=document.getElementById("kmsg"),std=document.getElementById("std"),arr,sel=-1,busy=0;
+function shuffle(){var t=STD[std.value];do{arr=t.slice().sort(function(){return Math.random()-.5})}while(arr.join()===t.join());sel=-1;clr();draw();msg.textContent="Kabel teracak. Klik dua kabel untuk menukar posisinya."}
+function clr(){lamps.forEach(function(l){l.className=""})}
+function draw(m){box.innerHTML="";arr.forEach(function(k,i){var b=document.createElement("button");b.className="wr"+(i===sel?" sel":"")+(m?(arr[i]===STD[std.value][i]?" ok":" bad"):"");b.style.background=W[k][1];b.setAttribute("aria-label","Posisi "+(i+1)+": "+W[k][0]);b.innerHTML="<i>"+W[k][0]+"</i>";b.onclick=function(){if(busy)return;clr();if(sel<0)sel=i;else{if(sel!==i){var t=arr[sel];arr[sel]=arr[i];arr[i]=t}sel=-1}draw()};box.appendChild(b)})}
+document.getElementById("acak").onclick=shuffle;
+std.onchange=shuffle;
+document.getElementById("jwb").onclick=function(){arr=STD[std.value].slice();sel=-1;clr();draw();msg.textContent="Ini urutan "+(std.value==="b"?"T568B":"T568A")+" yang benar. Klik Acak untuk mencoba lagi."};
+document.getElementById("cek").onclick=function(){if(busy)return;sel=-1;var t=STD[std.value],bad=[];arr.forEach(function(k,i){if(k!==t[i])bad.push(i+1)});draw(true);clr();busy=1;var i=0;(function step(){if(i<8){lamps[i].className=arr[i]===t[i]?"on":"off";i++;setTimeout(step,260)}else{busy=0;msg.textContent=bad.length?"Belum benar. Kabel di posisi "+bad.join(", ")+" salah. Perbaiki lalu uji lagi.":"Semua lampu menyala berurutan. Kabel LAN kamu lulus uji "+(std.value==="b"?"T568B":"T568A")+"!"}})()};
+shuffle();
+})();
+</script>
+</body>
+</html>
