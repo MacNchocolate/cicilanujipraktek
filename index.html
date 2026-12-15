@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem("tkj-theme")==="dark"?"dark":"light"}catch(e){}</script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("tkj-theme-v2")==="dark"?"dark":"light"}catch(e){}</script>
 <title>TKJ Lab – Belajar Jaringan, Linux, Coding & Perangkat Keras</title>
 <meta name="description" content="Materi pelajaran Teknik Komputer dan Jaringan: coding, server Linux, jaringan, dan praktik kabel LAN.">
+<meta name="claude:search" content="Situs catatan belajar Teknik Komputer dan Jaringan (TKJ) dengan hero animasi jaringan, saklar mode terang dan gelap, kartu materi yang terbuka memanjang ke bawah, dan simulasi perjalanan paket data. Mirip wiki sekolah kejuruan bertema teknologi.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -60,19 +61,57 @@ nav ul a:hover{border-color:var(--g)}
 .chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px}
 .chip{background:none;border:1px solid var(--l);color:var(--t);padding:8px 20px;font:600 15px Barlow;cursor:pointer;transition:.2s}
 .chip:hover{border-color:var(--g)}.chip.on{background:var(--g);color:var(--og);border-color:var(--g)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px;align-items:start}
 .card{background:var(--p);border-top:3px solid var(--l);transition:border-color .3s,transform .3s,background-color .5s;animation:pop .5s both}
 .card:hover{border-color:var(--g);transform:translateY(-6px)}
 @keyframes pop{from{opacity:0;transform:scale(.94)}}
-.img{height:170px;background:repeating-linear-gradient(45deg,#101a05 0 12px,#0b0b0b 12px 24px);position:relative;overflow:hidden}
-html[data-theme=light] .img svg{filter:grayscale(1) invert(1) contrast(1.15)}
-.img::after{content:attr(data-cap);position:absolute;inset:auto 0 0;padding:10px 14px;font-size:13px;color:var(--g);background:linear-gradient(transparent,var(--cap))}
-.img svg{position:absolute;inset:0;width:100%;height:100%}.bk{animation:bk 1.6s infinite}@keyframes bk{50%{opacity:.15}}
-.img img{width:100%;height:100%;object-fit:cover;position:relative;z-index:1;transition:transform .6s}
-.card:hover .img img,.shot:hover img{transform:scale(1.08)}
-.card div.tx{padding:20px 22px 26px}
-.card h3{font-size:22px;margin-bottom:8px}.card p{color:var(--m);font-size:15.5px}
 .lv{display:inline-block;margin-top:14px;font-size:13px;font-weight:700;color:var(--ga)}
+/* kartu materi yang terbuka ke bawah */
+.card.open{grid-column:1/-1;border-color:var(--g);transform:none}
+.hd{all:unset;box-sizing:border-box;display:block;width:100%;padding:22px;cursor:pointer;position:relative}
+.hd.logo{white-space:nowrap}
+@media(max-width:480px){.logo{font-size:17px;gap:8px}.logo img{height:32px}.navr{gap:10px}nav .btn{padding:8px 14px!important;font-size:14px!important}.sw{width:32px;height:50px}}
+/* kabel LAN */
+.rj{background:var(--bx);border:1px solid var(--bxl);padding:26px;box-shadow:var(--bxs)}
+.rjt{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.rjt select{background:var(--ib);border:1px solid var(--l);color:var(--t);padding:10px 12px;font:600 15px Barlow;border-radius:0}
+.pins,.wires,.lamps{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+.pins span{text-align:center;font-weight:800;font-size:14px;color:var(--m)}
+.pins{margin-bottom:6px}
+.wires{margin-bottom:14px}
+.wr{all:unset;box-sizing:border-box;height:190px;border-radius:3px 3px 0 0;border:3px solid transparent;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;position:relative;transition:transform .2s,border-color .2s,box-shadow .2s}
+.wr:hover{transform:translateY(-6px)}
+.wr.sel{border-color:var(--t);transform:translateY(-14px);box-shadow:0 8px 16px rgba(0,0,0,.3)}
+.wr.ok{border-color:#2fa84f}.wr.bad{border-color:#e03b3b}
+.wr:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.wr i{font-style:normal;writing-mode:vertical-rl;transform:rotate(180deg);font-size:12px;font-weight:700;background:rgba(0,0,0,.72);color:#fff;padding:6px 2px}
+.lamps{margin:14px 0 4px}
+.lamps b{height:12px;border-radius:50%;background:var(--bx3);justify-self:center;width:12px;transition:background .2s,box-shadow .2s}
+.lamps b.on{background:#4cd964;box-shadow:0 0 10px #4cd964}.lamps b.off{background:#e03b3b;box-shadow:0 0 10px #e03b3b}
+#kmsg{min-height:52px;color:var(--ga);font-weight:600;margin-top:12px}
+.steps{counter-reset:s;list-style:none;margin-top:10px}
+.steps li{counter-increment:s;padding:12px 0 12px 52px;border-bottom:1px solid var(--l);position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:10px;width:34px;height:34px;background:var(--g);color:var(--og);font-weight:800;display:grid;place-items:center}
+:focus-visible{outline:2px solid var(--g);outline-offset:-2px}
+.no{font-size:13px;font-weight:700;color:var(--ga);letter-spacing:.08em}
+.hd h3{font-size:23px;margin:6px 0 8px;padding-right:36px}
+.hd p{color:var(--m);font-size:15.5px}
+.ar{position:absolute;right:22px;top:26px;width:14px;height:14px;border-right:3px solid var(--g);border-bottom:3px solid var(--g);transform:rotate(45deg);transition:transform .35s}
+.card.open .ar{transform:rotate(225deg)}
+.dt{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.6,0,.2,1)}
+.card.open .dt{grid-template-rows:1fr}
+.dt>.in{overflow:hidden;min-height:0}
+.mb{margin:0 22px;border-top:1px solid var(--l);padding:24px 0 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px 36px}
+.blk h4{font-size:18px;font-weight:800;margin-bottom:8px;color:var(--ga)}
+.blk p,.blk li{font-size:16px}
+.blk ul,.blk ol{padding-left:20px}.blk li{padding:2px 0}
+.blk.full{grid-column:1/-1}
+.blk pre{background:var(--bx);color:var(--bxg);border:1px solid var(--l);padding:16px;font:14.5px/1.7 Consolas,monospace;overflow-x:auto;margin-top:6px}
+.blk code{font-family:Consolas,monospace;font-size:.92em;background:var(--bx);padding:1px 6px;color:var(--bxt)}
+.blk pre code{background:none;padding:0;color:inherit}
+.blk table{border-collapse:collapse;width:100%;font-size:15px;display:block;overflow-x:auto}
+.blk th,.blk td{border:1px solid var(--l);padding:7px 10px;text-align:left;white-space:nowrap}.blk th{background:var(--bx)}
+.tip{border-left:4px solid var(--g);background:var(--bx);padding:12px 16px;font-size:15.5px}
 /* split sections */
 .sp{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 @media(max-width:900px){.sp{grid-template-columns:1fr}}
@@ -80,23 +119,6 @@ html[data-theme=light] .img svg{filter:grayscale(1) invert(1) contrast(1.15)}
 ul.ck{list-style:none;margin-top:22px}
 ul.ck li{padding:10px 0 10px 34px;border-bottom:1px solid var(--l);position:relative}
 ul.ck li::before{content:"";position:absolute;left:4px;top:19px;width:14px;height:8px;border-left:3px solid var(--g);border-bottom:3px solid var(--g);transform:rotate(-45deg)}
-/* simulasi paket */
-.box{background:var(--bx);border:1px solid var(--bxl);padding:22px}
-#sim text{fill:var(--bxt);font:600 13px Barlow,Arial;text-anchor:middle}
-#sim line{stroke:var(--bx3)}#pk{fill:var(--bxg)}
-#sim rect{fill:var(--bx2);stroke:var(--bx3);stroke-width:2;transition:.25s}
-#sim rect.on{stroke:var(--bxg);fill:var(--bxf)}
-#log{font:14px/1.7 Consolas,monospace;color:var(--bxg);height:112px;overflow:hidden;margin-top:14px}
-/* osi 3d */
-.sc{height:470px;perspective:1100px;display:grid;place-items:center}
-.stack{position:relative;width:300px;height:190px;transform-style:preserve-3d;transform:rotateX(60deg) rotateZ(-38deg);transition:transform .25s ease-out}
-.pl{position:absolute;inset:0;border:2px solid var(--pb);background:var(--pl0);transform:translateZ(var(--z));transition:all .45s;cursor:pointer;display:flex;align-items:flex-end;padding:8px 12px;font-weight:700;font-size:15px;color:var(--pc)}
-.pl:hover{border-color:var(--plh)}
-.pl.on{border-color:var(--g);background:var(--plf);color:var(--t);box-shadow:var(--pls)}
-.pl.sel{transform:translateZ(var(--z)) translate(-46px,46px)}
-.pk3{position:absolute;left:50%;top:50%;height:30px;background:var(--pk);box-shadow:var(--pks);transition:transform .7s cubic-bezier(.5,0,.3,1),width .5s,margin .5s;pointer-events:none}
-.pdu{display:inline-block;background:var(--g);color:var(--og);font-weight:800;padding:3px 12px;margin:14px 0 10px}
-#oi p{color:var(--m);min-height:84px}
 /* globe */
 .hg{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:center}
 .gb{aspect-ratio:1;width:100%;max-width:540px;margin:0 auto;pointer-events:none}
@@ -111,26 +133,6 @@ body,nav,section,.stats,input,textarea{transition:background-color .5s,color .5s
 .sw .rk{display:block;width:18px;height:28px;border-radius:3px;border:1px solid var(--plb);background:var(--rk);box-shadow:0 2px 4px rgba(0,0,0,.35);transform:rotateX(24deg);transition:transform .22s cubic-bezier(.3,1.7,.5,1)}
 html[data-theme=dark] .sw .rk{transform:rotateX(-24deg)}
 .navr{display:flex;align-items:center;gap:18px}
-/* komentar */
-.cm{display:grid;grid-template-columns:minmax(0,430px) 1fr;gap:44px;align-items:start}
-@media(max-width:900px){.cm{grid-template-columns:1fr}}
-.cform{display:grid;gap:14px;background:var(--p);border:1px solid var(--l);padding:22px;position:relative}
-.crow{display:flex;gap:14px;align-items:center}
-.av{flex:none;width:64px;height:64px;border-radius:50%;border:2px dashed var(--m);display:grid;place-items:center;cursor:pointer;background:center/cover;font-size:28px;color:var(--m);transition:border-color .2s}
-.av:hover{border-color:var(--g)}.av.has{border:2px solid var(--g)}.av.has span{display:none}
-.cf2{display:grid;gap:10px;flex:1;min-width:0}
-select{background:var(--ib);border:1px solid var(--l);color:var(--t);padding:12px;font:16px Barlow;border-radius:0}
-select:focus{outline:0;border-color:var(--g)}
-.cfoot{display:flex;justify-content:space-between;align-items:center;color:var(--m);font-size:14px}
-#cm2{color:var(--ga);min-height:22px;font-size:15px}
-.clist{display:grid;gap:14px;max-height:640px;overflow:auto;padding-right:6px}
-.ci{display:flex;gap:14px;background:var(--p);border-left:3px solid var(--l);padding:16px 18px;animation:ci .5s both;transition:border-color .3s}
-.ci:hover{border-color:var(--g)}
-@keyframes ci{from{opacity:0;transform:translateX(-18px)}}
-.cav{flex:none;width:44px;height:44px;border-radius:50%;background:center/cover;display:grid;place-items:center;font-weight:800;color:#000}
-.ch{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
-.ch b{font-size:17px}.ch em{font-style:normal;font-size:12px;font-weight:700;background:var(--g);color:var(--og);padding:1px 8px;text-transform:capitalize}.ch time{color:var(--m);font-size:13px}
-.ci p{margin-top:4px;word-break:break-word;white-space:pre-wrap}
 @media(max-width:1180px){nav ul{gap:18px;font-size:14px}}
 html[data-theme=light] #hero h1 em{background:#111;color:#fff;padding:0 .14em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 #ac{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
@@ -147,43 +149,6 @@ html[data-theme=dark] .sw .moon{opacity:1;transform:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 .logo img{height:38px;width:auto;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}.logo:hover img{transform:rotate(-6deg) scale(1.08)}
 .fl{display:flex;align-items:center;gap:14px;line-height:1.5}.fl img{height:44px;width:auto}
-/* terminal */
-.term{background:var(--bx);border:1px solid var(--bxl);box-shadow:var(--bxs)}
-.term .bar{display:flex;gap:7px;padding:12px 14px;background:var(--bx2)}.term .bar i{width:11px;height:11px;border-radius:50%;background:var(--bx3)}
-.term pre{padding:22px;font:15px/1.75 Consolas,monospace;min-height:300px;white-space:pre-wrap;color:var(--bxt)}
-.term .c{color:var(--bxg)}.term .k::after{content:"▌";animation:bl 1s steps(1) infinite;color:var(--bxg)}
-@keyframes bl{50%{opacity:0}}
-/* kode */
-.tabs{display:flex;border-bottom:1px solid var(--l)}
-.tab{background:none;border:0;color:var(--m);padding:14px 24px;font:700 15px Barlow;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
-.tab.on{color:var(--t);border-color:var(--g)}
-#code{padding:24px;font:15px/1.75 Consolas,monospace;overflow-x:auto;min-height:250px;color:var(--bxc);background:var(--bx);border:1px solid var(--bxl);border-top:0}
-/* kabel */
-.rj{background:var(--bx);border:1px solid var(--bxl);padding:26px}
-.wires{position:relative;height:210px;margin:6px 0 20px}
-.wr{position:absolute;top:0;width:10.5%;height:100%;border-radius:3px 3px 0 0;transition:left .8s cubic-bezier(.6,0,.2,1)}
-.wr::after{content:attr(data-n);position:absolute;bottom:-26px;left:0;right:0;text-align:center;font-weight:700;font-size:14px;color:var(--m)}
-.pin{height:46px;background:linear-gradient(#cfd4d8,#8d949a);border-radius:2px;position:relative}
-.steps{counter-reset:s;list-style:none;margin-top:10px}
-.steps li{counter-increment:s;padding:12px 0 12px 52px;border-bottom:1px solid var(--l);position:relative}
-.steps li::before{content:counter(s);position:absolute;left:0;top:10px;width:34px;height:34px;background:var(--g);color:var(--og);font-weight:800;display:grid;place-items:center}
-/* galeri */
-.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-@media(max-width:900px){.gal{grid-template-columns:1fr 1fr}}
-.shot .img{height:260px}
-/* roadmap */
-.road{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative}
-.road::before{content:"";position:absolute;left:0;top:17px;height:3px;width:var(--w,0);background:var(--g);transition:width 1.6s ease}
-.road::after{content:"";position:absolute;left:0;right:0;top:17px;height:3px;background:var(--l);z-index:-1}
-.stg{padding:50px 28px 0 0;position:relative}
-.stg::before{content:"";position:absolute;top:8px;left:0;width:20px;height:20px;background:var(--bg);border:4px solid var(--g);border-radius:50%}
-.stg h3{font-size:24px;margin-bottom:8px}.stg p{color:var(--m)}
-@media(max-width:760px){.road{grid-template-columns:1fr;gap:30px}.road::before,.road::after{display:none}}
-/* form */
-form{display:grid;gap:14px;max-width:560px}
-input,textarea{background:var(--ib);border:1px solid var(--l);color:var(--t);padding:14px;font:17px Barlow;border-radius:0;transition:border-color .2s}
-input:focus,textarea:focus{outline:0;border-color:var(--g)}
-#fm{color:var(--ga);min-height:26px}
 footer{position:relative;z-index:1;background:var(--bg);border-top:1px solid var(--l);padding:46px 0;color:var(--m);font-size:15px}
 footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
 :focus-visible{outline:2px solid var(--g);outline-offset:3px}
@@ -194,48 +159,4 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
 <canvas id="ac" aria-hidden="true"></canvas>
 
 <nav><div class="w">
-  <a href="#hero" class="logo"><img class="lg" alt="Logo Yayasan Tri Karya Pembangunan Banjar Asri" width="39" height="38">TKJ Lab</a>
-  <ul><li><a href="#materi">Materi</a></li><li><a href="#jaringan">Jaringan</a></li><li><a href="#osi">OSI 3D</a></li><li><a href="#linux">Linux</a></li><li><a href="#coding">Coding</a></li><li><a href="#kabel">Kabel LAN</a></li><li><a href="#galeri">Praktik</a></li><li><a href="#diskusi">Diskusi</a></li></ul>
-  <div class="navr"><button class="sw" id="sw" role="switch" aria-checked="true" aria-label="Matikan lampu (mode gelap)" title="Saklar lampu"><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></g></svg><span class="rk"></span><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.8 8.8 0 0 1 9.8 3.5a9 9 0 1 0 10.7 10.7z" fill="currentColor"/></svg></button><a href="#saran" class="btn" style="padding:9px 22px;font-size:15px"><span>Kirim saran</span></a></div>
-</div></nav>
-
-<header id="hero">
-  <canvas id="net"></canvas>
-  <div class="w hg"><div class="ht">
-    <h1><span class="hl"><b>Dari kabel LAN</b></span><span class="hl"><b>sampai server,</b></span><span class="hl"><b>semua kamu <em>kuasai.</em></b></span></h1>
-    <p>Catatan belajar Teknik Komputer dan Jaringan: coding, administrasi server Linux, konsep jaringan, dan praktik perangkat keras.</p>
-    <div class="bt"><a href="#materi" class="btn"><span>Mulai belajar</span></a><a href="#kabel" class="btn o"><span>Coba susun kabel</span></a></div>
-  </div><div class="gb"><canvas id="gl"></canvas></div></div>
-</header>
-
-<div class="stats"><div class="w">
-  <div class="stat"><b data-n="8">0</b><span>kabel dalam satu konektor RJ45</span></div>
-  <div class="stat"><b data-n="7">0</b><span>lapisan pada model OSI</span></div>
-  <div class="stat"><b data-n="100">0</b><span>meter, jarak maksimal kabel UTP</span></div>
-  <div class="stat"><b data-n="65535">0</b><span>port yang tersedia per alamat IP</span></div>
-</div></div>
-
-<section id="materi"><div class="w">
-  <h2>Materi pelajaran</h2>
-  <p class="lead">Empat bidang yang saling terhubung. Kabel yang kamu crimping hari ini akan dilewati paket data yang kamu atur besok.</p>
-  <div class="chips" id="chips"></div>
-  <div class="grid" id="grid"></div>
-</div></section>
-
-<section id="jaringan" class="dark"><div class="w sp">
-  <div>
-    <h2>Jaringan</h2>
-    <p class="lead" style="margin-bottom:0">Satu permintaan halaman web melewati beberapa perangkat. Tekan tombol dan ikuti perjalanan paketnya.</p>
-    <ul class="ck"><li>Model OSI dan TCP/IP</li><li>Pengalamatan IPv4, subnetting, dan gateway</li><li>Switch, router, VLAN, dan routing statis</li><li>DNS, DHCP, NAT, dan troubleshooting dengan ping dan traceroute</li></ul>
-  </div>
-  <div class="box">
-    <svg id="sim" viewBox="0 0 640 150" width="100%">
-      <line x1="70" y1="70" x2="570" y2="70" stroke="#3a3a3a" stroke-width="3" stroke-dasharray="6 6"/>
-      <g id="nd"></g><circle id="pk" r="9" cx="70" cy="70" fill="#76b900" opacity="0"/>
-    </svg>
-    <div id="log">Siap. Tekan "Kirim paket".</div>
-    <button class="btn" id="send" style="margin-top:16px"><span>Kirim paket</span></button>
-  </div>
-</div></section>
-
-<section id="osi"
+  <a href="#hero" class="logo"><img class="lg" src="data:image/png;base64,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
